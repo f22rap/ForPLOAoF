@@ -171,6 +171,115 @@
         .game-over button:hover {
             background: #45a049;
         }
+
+        /* モバイル用コントロール */
+        .mobile-controls {
+            display: none;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        .control-row {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .control-btn {
+            width: 70px;
+            height: 70px;
+            font-size: 1.5em;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        .control-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .control-btn.wide {
+            width: 150px;
+        }
+
+        /* レスポンシブ対応 */
+        @media (max-width: 768px) {
+            body {
+                align-items: flex-start;
+                padding: 10px;
+            }
+
+            .game-container {
+                padding: 15px;
+                width: 100%;
+            }
+
+            h1 {
+                font-size: 1.8em;
+                margin-bottom: 15px;
+            }
+
+            .game-area {
+                flex-direction: column;
+                gap: 15px;
+                align-items: center;
+            }
+
+            #tetris-canvas {
+                width: 100%;
+                max-width: 300px;
+                height: auto;
+            }
+
+            .info-panel {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .info-box {
+                min-width: auto;
+                padding: 15px;
+            }
+
+            .info-box h2 {
+                font-size: 1em;
+            }
+
+            .info-box p {
+                font-size: 1.5em;
+            }
+
+            .controls {
+                display: none;
+            }
+
+            .mobile-controls {
+                display: flex;
+                flex-direction: column;
+            }
+
+            .game-over {
+                width: 90%;
+                max-width: 400px;
+                padding: 30px 20px;
+            }
+
+            .game-over h2 {
+                font-size: 2em;
+            }
+
+            .game-over p {
+                font-size: 1.2em;
+            }
+        }
     </style>
 </head>
 <body>
@@ -203,6 +312,21 @@
                     <p>スペース : 即座に落下</p>
                 </div>
                 <button id="start-btn" class="btn">ゲーム開始</button>
+
+                <!-- モバイル用タッチコントロール -->
+                <div class="mobile-controls">
+                    <div class="control-row">
+                        <button class="control-btn" id="rotate-btn">🔄</button>
+                    </div>
+                    <div class="control-row">
+                        <button class="control-btn" id="left-btn">◀</button>
+                        <button class="control-btn" id="down-btn">▼</button>
+                        <button class="control-btn" id="right-btn">▶</button>
+                    </div>
+                    <div class="control-row">
+                        <button class="control-btn wide" id="drop-btn">即座落下</button>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

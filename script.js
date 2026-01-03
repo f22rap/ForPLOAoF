@@ -338,6 +338,91 @@ document.addEventListener('keydown', (e) => {
 // スタートボタン
 document.getElementById('start-btn').addEventListener('click', startGame);
 
+// モバイル用タッチコントロール
+document.getElementById('left-btn')?.addEventListener('click', () => {
+    if (!gameStarted || isGameOver) return;
+    move(-1);
+    drawBoard();
+    drawPiece();
+});
+
+document.getElementById('right-btn')?.addEventListener('click', () => {
+    if (!gameStarted || isGameOver) return;
+    move(1);
+    drawBoard();
+    drawPiece();
+});
+
+document.getElementById('rotate-btn')?.addEventListener('click', () => {
+    if (!gameStarted || isGameOver) return;
+    rotate();
+    drawBoard();
+    drawPiece();
+});
+
+document.getElementById('down-btn')?.addEventListener('click', () => {
+    if (!gameStarted || isGameOver) return;
+    drop();
+    drawBoard();
+    drawPiece();
+});
+
+document.getElementById('drop-btn')?.addEventListener('click', () => {
+    if (!gameStarted || isGameOver) return;
+    hardDrop();
+    drawBoard();
+    drawPiece();
+});
+
+// スワイプジェスチャー対応
+let touchStartX = 0;
+let touchStartY = 0;
+let touchEndX = 0;
+let touchEndY = 0;
+
+canvas.addEventListener('touchstart', (e) => {
+    if (!gameStarted || isGameOver) return;
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+}, { passive: true });
+
+canvas.addEventListener('touchend', (e) => {
+    if (!gameStarted || isGameOver) return;
+    touchEndX = e.changedTouches[0].screenX;
+    touchEndY = e.changedTouches[0].screenY;
+    handleSwipe();
+}, { passive: true });
+
+function handleSwipe() {
+    const deltaX = touchEndX - touchStartX;
+    const deltaY = touchEndY - touchStartY;
+    const minSwipeDistance = 30;
+
+    // 横方向のスワイプ
+    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > minSwipeDistance) {
+        if (deltaX > 0) {
+            move(1); // 右
+        } else {
+            move(-1); // 左
+        }
+    }
+    // 縦方向のスワイプ
+    else if (Math.abs(deltaY) > minSwipeDistance) {
+        if (deltaY > 0) {
+            drop(); // 下
+        } else {
+            rotate(); // 上（回転）
+        }
+    }
+    // タップ（短い距離）
+    else if (Math.abs(deltaX) < 10 && Math.abs(deltaY) < 10) {
+        rotate(); // タップで回転
+    }
+
+    drawBoard();
+    drawPiece();
+}
+
 // 初期描画
 initBoard();
 drawBoard();
